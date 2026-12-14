@@ -103,7 +103,12 @@ def main():
         out.write_text(doc, encoding="utf-8")
         print("wrote", out.relative_to(ROOT))
 
+    guides = json.loads(read("content/guides.json"))
+    reviewed = datetime.date.today().strftime("%d/%m/%Y")
+
     for p in products:
+        pg = [g for g in guides if p["slug"] in g["products"]]
+        guide_links = ("<h2>Guides</h2><ul class=\"related\">" + "".join(f'<li><a href="/guides/{g["slug"]}/">{esc(g["nav"])}</a></li>' for g in pg) + "</ul>") if pg else ""
         company = '<label>Business or company name<input name="company" autocomplete="organization"></label>' if p["company"] else '<input type="hidden" name="company" value="">'
         form = fill(form_tpl, dict(form_heading=esc(p["form_heading"]), product_type=esc(p["product_type"]),
                                    company_field=company, message_label=esc(p["msg"]), message_placeholder=esc(p["ph"])))
@@ -130,6 +135,7 @@ def main():
 <h2>What to have ready</h2>{ul(p["need"])}
 <h2>Common questions</h2><div class="faq">{faqs}</div>
 <h2>Other insurance we arrange</h2><ul class="related">{related}<li><a href="/insurance/">All insurance</a></li></ul>
+{guide_links}
 {gaw}
 </div>
 {form}
@@ -180,7 +186,57 @@ def main():
         else:
             write(slug, page["title"], page["meta"], body, ld, "Get a quote", cta_href="/#quote")
 
-    urls = [""] + ["insurance"] + [p["slug"] for p in products] + ["contact", "complaints"]
+
+    # guides hub and articles (general information only, no figures, no advice)
+    def guide_body(g):
+        out = []
+        for heading, items in g["sections"]:
+            out.append(f"<h2>{esc(heading)}</h2>")
+            if len(items) >= 3:
+                out.append("<ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>")
+            else:
+                out.extend(f"<p>{esc(i)}</p>" for i in items)
+        return "".join(out)
+    for g in guides:
+        rel = "".join(f'<li><a href="/{s}/">{esc(by_slug[s]["nav"])}</a></li>' for s in g["products"])
+        others = "".join(f'<li><a href="/guides/{o["slug"]}/">{esc(o["nav"])}</a></li>' for o in guides if o is not g)
+        faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in g["faqs"])
+        first = by_slug[g["products"][0]]
+        body = (f'<section class="hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / '
+                f'<span aria-current="page">{esc(g["nav"])}</span></nav><span class="eyebrow">Guide</span><h1>{esc(g["h1"])}</h1>'
+                f'<p class="lead">{esc(g["lead"])}</p></div></section>'
+                f'<div class="wrap info"><p class="note">General information only, last reviewed {reviewed}. It is not advice about your situation. The policy wording decides what is covered.</p>'
+                f'{guide_body(g)}<h2>Common questions</h2><div class="faq">{faqs}</div>'
+                f'<h2>Want your current cover looked at?</h2><p>Send us your schedule or renewal notice and an authorised representative will try to beat your current premium, with no obligation.</p>'
+                f'<p><a class="btn btn-amber" href="/{first["slug"]}/#enquire">Try to beat my premium</a></p>'
+                f'<h2>Related insurance</h2><ul class="related">{rel}</ul><h2>More guides</h2><ul class="related">{others}</ul>'
+                f'{gaw}<p style="height:56px"></p></div>')
+        url = f"{SITE}/guides/{g['slug']}/"
+        ld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
+                {"@type": "ListItem", "position": 3, "name": g["nav"], "item": url}]},
+            {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["meta"], "url": url,
+             "dateModified": datetime.date.today().isoformat(), "inLanguage": "en-AU",
+             "author": {"@type": "Organization", "name": "Beat My Premium", "url": SITE + "/"},
+             "publisher": {"@type": "Organization", "name": "Beat My Premium", "url": SITE + "/"}},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faqs"]]},
+        ]
+        write("guides/" + g["slug"], g["seo_title"], g["meta"], body, ld, "Get a quote", cta_href="/#quote")
+    gtiles = "".join(f'<a href="/guides/{g["slug"]}/"><h2>{esc(g["nav"])}</h2><p>{esc(g["lead"])}</p></a>' for g in guides)
+    ghub = (f'<section class="hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Guides</span></nav>'
+            f'<span class="eyebrow">Guides</span><h1>Insurance guides for Australian businesses and property owners</h1>'
+            f'<p class="lead">Plain explanations of common covers and how to get a renewal reviewed. General information only, not advice.</p></div></section>'
+            f'<div class="wrap"><div class="hub">{gtiles}</div>{gaw}<p style="height:56px"></p></div>')
+    write("guides", "Insurance Guides for Business and Property Owners | Beat My Premium",
+          "Plain guides to public liability, professional indemnity, contract works and insurance renewals for Australian businesses and property owners. General information only.",
+          ghub, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]}, "Get a quote", cta_href="/#quote")
+
+    urls = [""] + ["insurance"] + [p["slug"] for p in products] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["contact", "complaints"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u + '/' if u else ''}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")

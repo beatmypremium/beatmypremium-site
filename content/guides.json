@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "what-is-public-liability-insurance",
+    "nav": "What is public liability insurance?",
+    "seo_title": "What Is Public Liability Insurance? A Plain Guide | Beat My Premium",
+    "meta": "What public liability insurance is, what it usually covers and does not cover, products liability, and the questions insurers ask. General information for Australian businesses.",
+    "h1": "What is public liability insurance?",
+    "lead": "A plain explanation of what public liability insurance is for, what it usually does and does not cover, and what an insurer will ask you.",
+    "products": ["public-liability-insurance", "business-insurance", "builders-trades-insurance"],
+    "sections": [
+      ["The short version", ["Public liability insurance is designed to respond when someone outside your business (a customer, a member of the public or another business) says your business activities caused them an injury or damaged their property, and they hold you legally responsible.", "Depending on the policy wording, it can pay the compensation you are legally liable for and the legal costs of defending the claim, up to the limit of the policy."]],
+      ["What it usually covers", ["Injury to a third party caused by your business activities, for example a customer who trips over equipment at your premises.", "Damage to a third party's property, for example a tradesperson who damages a client's floor while working.", "Legal defence costs for a covered claim, as set out in the policy."]],
+      ["What it usually does not cover", ["Injury to your own employees. In Australia that is generally dealt with by workers compensation insurance under each state or territory scheme.", "Damage to your own property, tools or stock. That is property or business insurance.", "Losses caused by professional advice or design. That is professional indemnity insurance.", "Anything excluded by the policy wording. Exclusions differ between insurers, so the wording is what counts."]],
+      ["Products liability", ["Many policies combine public liability with products liability. Products liability is aimed at injury or property damage caused by products you make, sell, supply, install or import. If your business handles products in any of those ways, tell the insurer, because it changes how they assess the risk."]],
+      ["The limit of liability", ["The limit is the most the policy will pay for a claim or in a period, as the wording sets out. Clients, councils, landlords, venues and head contractors often ask for proof of public liability with a minimum limit, so check your contracts and leases before you choose one."]],
+      ["What an insurer will ask you", ["What your business does, in detail, including any work at heights, hot works or work below ground.", "Your annual turnover and, for trades, wages and any subcontractor payments.", "Where you work: your own premises, clients' premises, public places.", "Your claims history, usually for the last five years.", "Any contracts that make you responsible for someone else's losses."]],
+      ["Is it compulsory?", ["For most businesses there is no general law that makes public liability insurance compulsory. In practice it is often a condition of a contract, a lease, a licence, a council permit or a venue booking, so many businesses cannot trade without it."]]
+    ],
+    "faqs": [
+      ["Does public liability cover my employees?", "Generally no. Injury to your own workers is usually covered by workers compensation insurance under your state or territory scheme."],
+      ["Does public liability cover my tools?", "No. Tools and equipment are usually covered under a business insurance pack or a separate tools cover."],
+      ["How do I know what my current policy covers?", "Read the policy schedule and wording. Send them to us and an authorised representative will go through them with you."]
+    ]
+  },
+  {
+    "slug": "what-is-professional-indemnity-insurance",
+    "nav": "What is professional indemnity insurance?",
+    "seo_title": "What Is Professional Indemnity Insurance? Claims-Made Explained | Beat My Premium",
+    "meta": "What professional indemnity insurance is, how claims-made cover, retroactive dates and run-off work, and what insurers ask. General information for Australian professionals.",
+    "h1": "What is professional indemnity insurance?",
+    "lead": "What professional indemnity insurance is for, how a claims-made policy works, and why the retroactive date matters.",
+    "products": ["professional-indemnity-insurance", "medical-indemnity-insurance", "business-insurance"],
+    "sections": [
+      ["The short version", ["Professional indemnity (PI) insurance is designed to respond when a client or third party says they suffered a financial loss because of a mistake, omission or breach of professional duty in the advice or services you provided.", "Depending on the wording, it can pay compensation you are legally liable for and the legal costs of defending the claim, up to the policy limit."]],
+      ["Who usually needs it", ["People who give advice, design, certify, treat or provide a professional service: consultants, engineers, architects, accountants, IT professionals, health and allied health practitioners, and many others.", "Some professions must hold PI cover under their registration or licensing rules, or the rules of their professional body. Many clients also require it in their contracts."]],
+      ["Claims-made cover", ["Most PI policies are written on a claims-made basis. In general terms, the policy that responds is the one in force when the claim is first made against you and notified to the insurer, not the one in force when the work was done.", "That is why letting PI cover lapse can leave you without cover for past work, even if you had a policy at the time."]],
+      ["The retroactive date", ["Many PI policies have a retroactive date. Work done before that date may not be covered. When you change insurers, check whether the new policy keeps your existing retroactive date. An authorised representative can check this with the insurer for you."]],
+      ["Run-off cover", ["If you retire, close or sell your business, claims about past work can still arrive. Run-off cover is designed for that situation. Whether you need it, and for how long, depends on your profession and circumstances, so talk it through with an authorised representative."]],
+      ["What an insurer will ask you", ["Exactly what services you provide and to whom.", "Your fee income, often split by type of work.", "Your qualifications and any professional memberships.", "Your claims and circumstances history, including anything that could lead to a claim.", "The limit of indemnity your contracts or registration require."]]
+    ],
+    "faqs": [
+      ["What is the difference between PI and public liability?", "Public liability is aimed at injury and property damage. Professional indemnity is aimed at financial loss caused by your advice or professional services."],
+      ["Should I tell the insurer about a complaint that has not become a claim?", "Policies usually require you to notify circumstances that could lead to a claim. Check your policy wording and speak with an authorised representative."],
+      ["Can you check my retroactive date if I move insurers?", "Yes. Send us your current schedule and an authorised representative will raise it with the insurers they approach."]
+    ]
+  },
+  {
+    "slug": "contract-works-insurance-explained",
+    "nav": "Contract works insurance explained",
+    "seo_title": "Contract Works Insurance Explained for Builders | Beat My Premium",
+    "meta": "What contract works insurance is, how it differs from public liability and home warranty insurance, annual and single-project policies, and what to have ready.",
+    "h1": "Contract works insurance explained",
+    "lead": "What contract works insurance is for, how it sits alongside public liability, and what insurers ask builders and trades.",
+    "products": ["builders-trades-insurance", "scaffolding-insurance", "public-liability-insurance"],
+    "sections": [
+      ["The short version", ["Contract works insurance (sometimes called construction or builders risk insurance) is designed to cover loss of or damage to the building works themselves while a project is under construction, for example from fire, storm, theft or vandalism, as set out in the policy wording.", "It is often sold together with public liability in a single construction policy, but they cover different things."]],
+      ["Contract works and public liability are different", ["Contract works is aimed at damage to the works and, depending on the policy, materials on site.", "Public liability is aimed at your legal liability for injury to other people or damage to their property.", "Many building contracts require both, often with set limits and with the principal or owner named on the policy."]],
+      ["It is also different from home warranty cover", ["Home building compensation or home warranty insurance is a separate, state-based requirement for certain residential building work. It protects the homeowner if the builder cannot finish the work or fix defects. Contract works insurance does not replace it."]],
+      ["Annual or single project", ["An annual policy usually covers all eligible projects started during the year, up to a declared value per project. A single-project policy covers one named job. Which fits depends on how much work you do and what your contracts require."]],
+      ["What an insurer will ask you", ["The type of work: new builds, renovations, commercial fit-outs, civil works.", "The largest single contract value and your expected annual turnover.", "Whether work involves existing structures, demolition, excavation or work at heights.", "Your claims history, usually for the last five years.", "Any contract clauses about insurance, such as named parties or minimum limits."]],
+      ["Before you sign a contract", ["Read the insurance clause in the building contract before you sign. It usually says who must insure the works, for how much, and who must be named. Send it to us with your current policy and an authorised representative will check what the insurers need."]]
+    ],
+    "faqs": [
+      ["Does contract works cover my tools?", "Not usually. Tools and plant are often covered separately or as an option. Check your policy wording."],
+      ["Does my public liability policy cover damage to the house I am building?", "Generally not. Damage to the works under construction is what contract works insurance is designed for."],
+      ["Can you look at a contract's insurance clause?", "Yes. Send it with your current policy and an authorised representative will review what the insurers need to see."]
+    ]
+  },
+  {
+    "slug": "public-liability-for-sole-traders",
+    "nav": "Public liability for sole traders",
+    "seo_title": "Public Liability Insurance for Sole Traders | Beat My Premium",
+    "meta": "When sole traders need public liability insurance, what it does and does not cover, other covers to know about, and what an insurer will ask. General information only.",
+    "h1": "Public liability insurance for sole traders",
+    "lead": "Working for yourself changes what insurance you are asked for and what is not covered. A plain guide to the questions sole traders ask most.",
+    "products": ["public-liability-insurance", "builders-trades-insurance", "business-insurance"],
+    "sections": [
+      ["Do sole traders need public liability?", ["There is generally no law that makes public liability compulsory for every sole trader. In practice, many clients, head contractors, councils, venues and markets will not let you work for them without a certificate of currency showing public liability at a set limit."]],
+      ["What it can cover", ["Public liability is designed to cover your legal liability if your work injures someone or damages their property, plus legal costs for a covered claim, up to the policy limit and subject to the wording."]],
+      ["What it does not cover", ["Your own injury or illness. As a sole trader you are usually not covered by workers compensation for yourself. Personal accident and income protection insurance are separate types of cover.", "Your own tools, vehicle or equipment.", "Financial loss caused by your advice or designs, which is professional indemnity."]],
+      ["Subcontracting and labour hire", ["If you work as a subcontractor, the head contractor may require your own public liability, or may say you are covered under theirs. Do not assume either. Ask for it in writing and check the contract."]],
+      ["What an insurer will ask you", ["What work you do, described precisely. A broad description can lead to a claim being disputed.", "Your expected turnover for the year.", "Whether you use subcontractors.", "Where you work and whether you work at heights or with hot works.", "Your claims history."]]
+    ],
+    "faqs": [
+      ["What is a certificate of currency?", "A document from the insurer or its representative confirming you hold a policy, its limit and its period. Clients often ask for it before you start work."],
+      ["Is my ABN enough to get a quote?", "An insurer will usually want your ABN, a description of your work and your claims history. Send what you have and we will ask for anything missing."]
+    ]
+  },
+  {
+    "slug": "what-affects-public-liability-cost",
+    "nav": "What affects the cost of public liability",
+    "seo_title": "What Affects the Cost of Public Liability Insurance? | Beat My Premium",
+    "meta": "The factors insurers usually look at when pricing public liability insurance, and what to have ready so a renewal can be compared properly. No prices, just the factors.",
+    "h1": "What affects the cost of public liability insurance?",
+    "lead": "We do not quote prices on this website, because every premium depends on the insurer's assessment. These are the factors insurers usually look at.",
+    "products": ["public-liability-insurance", "business-insurance", "builders-trades-insurance"],
+    "sections": [
+      ["Why there is no single price", ["Each insurer assesses the risk of your particular business and sets its own premium. Two businesses with the same job title can be priced very differently. Any figure you see online without your details is only an estimate."]],
+      ["Factors insurers usually look at", ["Your exact occupation and the activities involved.", "Annual turnover, and for trades, wages and subcontractor payments.", "The limit of liability you choose or your contracts require.", "Your claims history.", "Where you work: your own premises, clients' sites, public places or interstate.", "Higher-risk work such as heights, hot works, excavation or work near water.", "Whether you sell, make or import products.", "The excess you choose.", "Contract terms that make you responsible for someone else's losses."]],
+      ["Getting a renewal compared properly", ["A comparison is only useful if it is like for like. Have your current schedule, the policy wording if you have it, your turnover, and details of any claims ready. An authorised representative can then approach insurers on the same basis and tell you plainly if they cannot beat your current premium."]]
+    ],
+    "faqs": [
+      ["Will a higher limit always cost more?", "Usually it changes the premium, but by how much depends on the insurer and your business. That is part of what the insurer assesses."],
+      ["Can you tell me roughly what I will pay?", "No. We do not estimate premiums. An authorised representative gets actual quotes from insurers based on your details."]
+    ]
+  },
+  {
+    "slug": "how-to-get-your-renewal-reviewed",
+    "nav": "How to get your renewal reviewed",
+    "seo_title": "How to Get Your Insurance Renewal Reviewed | Beat My Premium",
+    "meta": "A simple checklist for getting a business, property or home insurance renewal reviewed before it auto-renews: what to send, when to start, and what happens next.",
+    "h1": "How to get your insurance renewal reviewed",
+    "lead": "A short checklist for getting a renewal looked at properly before it renews, with no obligation to change.",
+    "products": ["business-insurance", "landlord-insurance", "home-and-contents-insurance", "strata-insurance"],
+    "sections": [
+      ["Start early", ["Start as soon as your renewal notice arrives. Insurers need time to assess a risk, and a rushed comparison is rarely like for like. If your policy auto-renews, note the date."]],
+      ["What to send", ["Your renewal notice or current policy schedule.", "The policy wording, or the name of the policy so it can be found.", "Details of any claims or incidents, usually for the last five years.", "Anything that has changed: new premises, new activities, turnover, staff, vehicles or renovations.", "Any contract, lease or lender requirement about your insurance."]],
+      ["What happens next", ["An authorised representative reviews what you sent, asks anything they need to know, and approaches insurers.", "If they can offer an alternative, you get the details and the policy documents to read before you decide.", "If they cannot beat your current premium, they tell you. There is no obligation either way."]],
+      ["Read before you switch", ["A lower premium can come with a different excess, lower limits or different exclusions. Read the policy wording and ask about any differences before you decide. Any cover and price depends on the insurer's assessment and the policy wording."]]
+    ],
+    "faqs": [
+      ["Do I need to cancel my current policy first?", "No. Keep your current policy until you have decided and any new cover has started."],
+      ["How do I send my documents?", "Use the enquiry form on any insurance page, then reply to our email with your schedule or renewal notice attached."]
+    ]
+  }
+]

@@ -83,7 +83,8 @@
    "public-liability-insurance",
    "professional-indemnity-insurance",
    "commercial-property-insurance",
-   "builders-trades-insurance"
+   "builders-trades-insurance",
+   "ndis-provider-insurance"
   ],
   "form_heading": "Send us your business pack",
   "msg": "Tell us about your business",
@@ -432,7 +433,8 @@
    "business-insurance",
    "public-liability-insurance",
    "builders-trades-insurance",
-   "commercial-property-insurance"
+   "commercial-property-insurance",
+   "fleet-insurance"
   ],
   "form_heading": "Get your truck insurance reviewed",
   "msg": "Tell us about your vehicles",
@@ -870,7 +872,8 @@
    "public-liability-insurance",
    "truck-insurance",
    "business-insurance",
-   "scaffolding-insurance"
+   "scaffolding-insurance",
+   "plant-machinery-insurance"
   ],
   "form_heading": "Get your trade insurance reviewed",
   "msg": "What is your trade?",
@@ -961,11 +964,287 @@
    "builders-trades-insurance",
    "public-liability-insurance",
    "truck-insurance",
-   "business-insurance"
+   "business-insurance",
+   "plant-machinery-insurance"
   ],
   "form_heading": "Get your scaffolding cover reviewed",
   "msg": "What scaffolding work do you do?",
   "ph": "Erect, hire or both, max height, turnover",
+  "company": true
+ },
+ {
+  "slug": "fleet-insurance",
+  "product_type": "Fleet Insurance",
+  "nav": "Fleet insurance (cars, trucks, buses)",
+  "group": "business",
+  "seo_title": "Fleet Insurance for Cars, Utes, Trucks & Buses | Beat My Premium",
+  "meta": "Motor fleet insurance for business cars, utes, vans, trucks and buses. Send your current schedule and an authorised representative tries to beat your premium. No obligation.",
+  "h1": "Fleet insurance for business cars, trucks and buses, reviewed by an authorised representative",
+  "lead": "One policy for the vehicles your business runs: cars, utes, vans, trucks and buses. Send us your fleet schedule or renewal notice and an authorised representative will approach insurers and try to beat your premium. No obligation.",
+  "ticks": [
+   "No obligation",
+   "Mixed fleets of cars, trucks and buses",
+   "Reply within one business day"
+  ],
+  "who": [
+   "Businesses running company cars, utes and vans",
+   "Transport, logistics and delivery operators",
+   "Trades and construction businesses with work vehicles",
+   "NDIS, community transport and school bus operators",
+   "Hire and rental fleets"
+  ],
+  "covers": [
+   [
+    "Comprehensive fleet cover",
+    "Accidental damage, fire and theft of listed or declared vehicles, plus liability to others, as the wording sets out."
+   ],
+   [
+    "Third party property damage",
+    "Damage your vehicles cause to other people's property."
+   ],
+   [
+    "Automatic additions",
+    "Many fleet policies pick up newly bought vehicles for a set period, if declared as the policy requires."
+   ],
+   [
+    "Buses and passenger vehicles",
+    "Minibuses and buses used to carry passengers, where the insurer accepts the use."
+   ],
+   [
+    "Goods in transit and equipment",
+    "Goods carried and fitted equipment, as an extension or a separate policy."
+   ],
+   [
+    "Hire car and downtime options",
+    "Some insurers offer a benefit while a vehicle is off the road after a claim."
+   ]
+  ],
+  "cover_note": "Which options are available depends on the vehicles, the drivers, the use and the fleet's claims history. Cover depends on the insurer's assessment and the policy wording.",
+  "check": [
+   "How many vehicles the policy needs before it is treated as a fleet",
+   "Whether new vehicles are covered automatically and for how long",
+   "Driver rules: ages, licence history and unnamed drivers",
+   "Excesses for each vehicle type and for young drivers",
+   "Whether passenger-carrying use is declared for every bus or minibus",
+   "Agreed value against market value for each vehicle"
+  ],
+  "need": [
+   "Your current fleet schedule or renewal notice",
+   "A vehicle list: make, model, year, registration and use",
+   "Which vehicles carry passengers or goods",
+   "Drivers' ages and licence history, or your driver policy",
+   "Claims in the last five years for the fleet"
+  ],
+  "faqs": [
+   [
+    "How many vehicles make a fleet?",
+    "It depends on the insurer. Some treat a handful of vehicles as a fleet, others need more. An authorised representative will check what is available for your numbers."
+   ],
+   [
+    "Can cars, trucks and buses go on one policy?",
+    "Often, yes, but some insurers place buses or heavy vehicles separately. Our team will tell you what the insurers offer."
+   ],
+   [
+    "We are an NDIS provider with vehicles. Can you look at both?",
+    "Yes. Send us the vehicle list and your business policies and an authorised representative will review them together."
+   ],
+   [
+    "Will you definitely beat my current premium?",
+    "We will try. If we cannot, we will tell you. You are under no obligation."
+   ]
+  ],
+  "related": [
+   "truck-insurance",
+   "ndis-provider-insurance",
+   "plant-machinery-insurance",
+   "business-insurance"
+  ],
+  "form_heading": "Get your fleet insurance reviewed",
+  "msg": "Tell us about your fleet",
+  "ph": "Number and type of vehicles (cars, utes, trucks, buses) and how they are used",
+  "company": true
+ },
+ {
+  "slug": "ndis-provider-insurance",
+  "product_type": "NDIS Provider Insurance",
+  "nav": "NDIS provider insurance",
+  "group": "business",
+  "seo_title": "NDIS Insurance for Providers, Including Vehicles | Beat My Premium",
+  "meta": "NDIS provider insurance: public liability, professional indemnity, business pack and vehicle or bus fleet cover. An authorised representative tries to beat your premium. No obligation.",
+  "h1": "NDIS provider insurance, including your cars and buses, reviewed by an authorised representative",
+  "lead": "Insurance for businesses that deliver NDIS supports: liability, professional indemnity, your premises and the vehicles you use to transport participants. Send us your current policies and an authorised representative will try to beat your premium. No obligation.",
+  "ticks": [
+   "No obligation",
+   "Business and vehicle cover together",
+   "Reply within one business day"
+  ],
+  "who": [
+   "Registered and unregistered NDIS providers",
+   "Support coordination and plan management businesses",
+   "Supported independent living and accommodation providers",
+   "Therapy and allied health providers working with participants",
+   "Providers transporting participants by car, van or bus"
+  ],
+  "covers": [
+   [
+    "Public liability",
+    "Your legal liability if your services injure someone or damage their property, subject to the wording."
+   ],
+   [
+    "Professional indemnity",
+    "Claims that your advice or professional services caused a financial loss."
+   ],
+   [
+    "Business pack",
+    "Your premises, contents, equipment, theft and business interruption, as listed."
+   ],
+   [
+    "Vehicle and bus fleet",
+    "Cars, vans, minibuses and buses used to transport participants, where the insurer accepts the use."
+   ],
+   [
+    "Management liability",
+    "Some insurers offer cover for claims against the business and its managers. Ask what your current policy has."
+   ],
+   [
+    "Abuse and molestation cover",
+    "Some policies include or exclude it. This is one of the first things to check in your current wording."
+   ]
+  ],
+  "cover_note": "Registered NDIS providers are generally expected to hold insurance suited to the supports they deliver. Check the NDIS Quality and Safeguards Commission's current requirements. Cover depends on the insurer's assessment and the policy wording.",
+  "check": [
+   "Whether abuse and molestation is covered or excluded",
+   "Whether every support you deliver is listed in the business description",
+   "Whether vehicles used to carry participants are declared for that use",
+   "Limits required by your registration, contracts or landlords",
+   "Whether workers and contractors are covered as your policy describes"
+  ],
+  "need": [
+   "Your current schedules or renewal notices for each policy",
+   "A list of the supports you deliver and your registration groups, if registered",
+   "Your annual turnover and number of workers",
+   "A vehicle list with how each vehicle is used",
+   "Claims and incidents in the last five years"
+  ],
+  "faqs": [
+   [
+    "Do NDIS providers have to hold insurance?",
+    "Registered providers are generally expected to hold appropriate insurance for their supports. Check the NDIS Quality and Safeguards Commission's current requirements, and an authorised representative will go through your policies with you."
+   ],
+   [
+    "Can you review our vehicles and business cover together?",
+    "Yes. Send both and an authorised representative will review them together."
+   ],
+   [
+    "We are a sole trader support worker. Can you help?",
+    "Yes. Tell us what supports you deliver and send your current policy if you have one."
+   ],
+   [
+    "Will you definitely beat my current premium?",
+    "We will try. If we cannot, we will tell you. You are under no obligation."
+   ]
+  ],
+  "related": [
+   "fleet-insurance",
+   "public-liability-insurance",
+   "professional-indemnity-insurance",
+   "business-insurance"
+  ],
+  "form_heading": "Get your NDIS provider insurance reviewed",
+  "msg": "Tell us about your services and vehicles",
+  "ph": "Supports you deliver, number of workers, vehicles or buses used",
+  "company": true
+ },
+ {
+  "slug": "plant-machinery-insurance",
+  "product_type": "Plant and Machinery Insurance",
+  "nav": "Plant, machinery and excavators",
+  "group": "business",
+  "seo_title": "Excavator, Plant & Machinery Insurance Quotes | Beat My Premium",
+  "meta": "Insurance for excavators, earthmoving and construction plant, owned or hired in. An authorised representative tries to beat your premium. No obligation.",
+  "h1": "Excavator, plant and machinery insurance, reviewed by an authorised representative",
+  "lead": "Cover for excavators, loaders, skid steers, rollers and other construction and earthmoving plant, owned or hired in. Send us your current schedule or renewal notice and an authorised representative will approach insurers and try to beat your premium. No obligation.",
+  "ticks": [
+   "No obligation",
+   "Single machines to full plant lists",
+   "Reply within one business day"
+  ],
+  "who": [
+   "Earthmoving and excavation contractors",
+   "Civil and construction businesses with their own plant",
+   "Owner operators with an excavator, skid steer or loader",
+   "Plant hire businesses",
+   "Builders and trades who hire in plant for jobs"
+  ],
+  "covers": [
+   [
+    "Damage to your plant",
+    "Accidental damage, fire and theft of listed machines, as the wording sets out."
+   ],
+   [
+    "Hired-in plant",
+    "Plant you hire for a job, if you are responsible for it under the hire agreement."
+   ],
+   [
+    "Liability while operating",
+    "Liability for injury or property damage caused by the machine, which may sit under the plant policy, a motor policy or public liability."
+   ],
+   [
+    "Registered plant on the road",
+    "Registered machines may need motor-style cover for road use. Check how yours is set up."
+   ],
+   [
+    "Transit and floating",
+    "Damage while the machine is loaded, floated or unloaded, where included."
+   ],
+   [
+    "Attachments and breakdown",
+    "Buckets, hammers and other attachments, and breakdown cover, as options with some insurers."
+   ]
+  ],
+  "cover_note": "Which options are available depends on the machines, their value, where they work and who operates them. Cover depends on the insurer's assessment and the policy wording.",
+  "check": [
+   "Agreed value against market value for each machine",
+   "Whether hired-in plant is covered and up to what value",
+   "How liability while operating is covered: plant, motor or public liability",
+   "Theft conditions such as immobilisers, GPS trackers or secure storage",
+   "Excesses for each machine and for theft"
+  ],
+  "need": [
+   "Your current schedule or renewal notice",
+   "A plant list: make, model, year, serial number and value",
+   "Whether each machine is registered for road use",
+   "Where the machines work and are stored",
+   "Operators' experience and licences",
+   "Claims in the last five years"
+  ],
+  "faqs": [
+   [
+    "Is an excavator covered by my public liability policy?",
+    "Not usually for damage to the machine itself, and liability while operating it can depend on the policy. An authorised representative will check how your current cover is set up."
+   ],
+   [
+    "Can you cover plant we hire in?",
+    "Often, yes. Send us a typical hire agreement so the team can see what you are responsible for."
+   ],
+   [
+    "Can you look at our trucks and plant together?",
+    "Yes. Send both schedules and an authorised representative will review them together."
+   ],
+   [
+    "Will you definitely beat my current premium?",
+    "We will try. If we cannot, we will tell you. You are under no obligation."
+   ]
+  ],
+  "related": [
+   "builders-trades-insurance",
+   "truck-insurance",
+   "fleet-insurance",
+   "scaffolding-insurance"
+  ],
+  "form_heading": "Get your plant insurance reviewed",
+  "msg": "Tell us about your machines",
+  "ph": "Machines, values, owned or hired in, where they work",
   "company": true
  }
 ]

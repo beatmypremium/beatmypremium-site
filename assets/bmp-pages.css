@@ -98,3 +98,16 @@ img{max-width:100%}
 .info-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm)}
 .info-card h2{margin-top:0;font-size:21px}
 @media(max-width:620px){.info-grid{grid-template-columns:1fr}}
+/* phone (14/12/2026) */
+.call-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.call-link:hover{text-decoration:underline}
+.hdr .call-link{margin-left:auto;font-size:15px}
+.hdr .call-link+.btn{margin-left:0}
+.info-card .call-link{font-size:22px}
+.mcall{display:none}
+@media(max-width:980px){
+  .mcall{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;bottom:12px;z-index:91;width:54px;height:54px;border-radius:12px;background:var(--navy);color:#fff;box-shadow:0 8px 24px rgba(10,28,51,.25)}
+  .mcall svg{width:22px;height:22px}
+  .mcta{left:76px}
+}
+@media(max-width:620px){.hdr .call-link{display:none}}

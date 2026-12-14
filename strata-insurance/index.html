@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/bmp-pages.css?v=20261214">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://beatmypremium.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Insurance", "item": "https://beatmypremium.com.au/insurance/"}, {"@type": "ListItem", "position": 3, "name": "Strata insurance", "item": "https://beatmypremium.com.au/strata-insurance/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an individual owner change the building's insurer?", "acceptedAnswer": {"@type": "Answer", "text": "No. The owners corporation or body corporate decides. We work with the committee or the strata manager."}}, {"@type": "Question", "name": "Does strata insurance cover my unit's contents?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Owners and tenants need their own contents cover."}}, {"@type": "Question", "name": "What if the building has known defects?", "acceptedAnswer": {"@type": "Answer", "text": "Insurers will ask. Defects can limit options, but it is better to disclose them up front."}}, {"@type": "Question", "name": "Will you definitely beat the current premium?", "acceptedAnswer": {"@type": "Answer", "text": "We will try. If we cannot, we will tell you. There is no obligation."}}]}, {"@context": "https://schema.org", "@type": "Service", "name": "Strata insurance", "serviceType": "Strata Insurance", "description": "Strata and body corporate insurance for residential, commercial and mixed-use buildings. An authorised representative tries to beat your premium at renewal.", "url": "https://beatmypremium.com.au/strata-insurance/", "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": "https://beatmypremium.com.au/"}, "areaServed": {"@type": "Country", "name": "Australia"}}]</script>
+<link rel="stylesheet" href="/assets/bmp-pages.css?v=20261214b">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://beatmypremium.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Insurance", "item": "https://beatmypremium.com.au/insurance/"}, {"@type": "ListItem", "position": 3, "name": "Strata insurance", "item": "https://beatmypremium.com.au/strata-insurance/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an individual owner change the building's insurer?", "acceptedAnswer": {"@type": "Answer", "text": "No. The owners corporation or body corporate decides. We work with the committee or the strata manager."}}, {"@type": "Question", "name": "Does strata insurance cover my unit's contents?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Owners and tenants need their own contents cover."}}, {"@type": "Question", "name": "What if the building has known defects?", "acceptedAnswer": {"@type": "Answer", "text": "Insurers will ask. Defects can limit options, but it is better to disclose them up front."}}, {"@type": "Question", "name": "Will you definitely beat the current premium?", "acceptedAnswer": {"@type": "Answer", "text": "We will try. If we cannot, we will tell you. There is no obligation."}}]}, {"@context": "https://schema.org", "@type": "Service", "name": "Strata insurance", "serviceType": "Strata Insurance", "description": "Strata and body corporate insurance for residential, commercial and mixed-use buildings. An authorised representative tries to beat your premium at renewal.", "url": "https://beatmypremium.com.au/strata-insurance/", "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": "https://beatmypremium.com.au/", "telephone": "+61293202050"}, "areaServed": {"@type": "Country", "name": "Australia"}}]</script>
 <!-- include:tracking --><!-- TRACKING: Beat My Premium Google Ads account 606-358-8984 (LEAD_LABEL is the "BMP - Quote request" conversion action) and GA4 property "beatmypremium.com.au", stream "BMP website" G-G63QT04B51 (account admin@beatmypremium.com.au, created 12/12/2026). -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18516205833"></script>
 <script>
@@ -35,6 +35,7 @@ gtag('js',new Date());gtag('config','G-G63QT04B51');gtag('config','AW-1851620583
 window.BMP_TRACK={ADS_ID:'AW-18516205833',LEAD_LABEL:'E3yECO3518cdEInCm_1E'};
 window.bmpTrack=function(name,p){try{gtag('event',name,p||{});if(name==='quote_request'){gtag('event','generate_lead',p||{});if(BMP_TRACK.LEAD_LABEL)gtag('event','conversion',{send_to:BMP_TRACK.ADS_ID+'/'+BMP_TRACK.LEAD_LABEL});}}catch(e){}};
 (function(){try{var q=new URLSearchParams(location.search);['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){var v=q.get(k);if(v)sessionStorage.setItem('bmp_'+k,v);});}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)bmpTrack('phone_click',{page_path:location.pathname,link_class:a.className});});
 </script>
 
 <!-- CHAT: Beat My Premium AI chat and "Book a call time" link (assets/bmp-chat.js, n8n "BMP website chat agent"). -->
@@ -52,6 +53,7 @@ window.bmpTrack=function(name,p){try{gtag('event',name,p||{});if(name==='quote_r
       <summary>Insurance</summary>
       <div class="pmenu-list"><a href="/business-insurance/">Business insurance packs</a><a href="/public-liability-insurance/">Public liability</a><a href="/professional-indemnity-insurance/">Professional indemnity</a><a href="/medical-indemnity-insurance/">Medical and cosmetic indemnity</a><a href="/truck-insurance/">Commercial motor and truck</a><a href="/commercial-property-insurance/">Commercial property</a><a href="/landlord-insurance/">Landlord insurance</a><a href="/home-and-contents-insurance/">Home and contents</a><a href="/strata-insurance/">Strata insurance</a><a href="/builders-trades-insurance/">Builders and trades</a><a href="/scaffolding-insurance/">Scaffolding insurance</a><a href="/fleet-insurance/">Fleet insurance (cars, trucks, buses)</a><a href="/ndis-provider-insurance/">NDIS provider insurance</a><a href="/plant-machinery-insurance/">Plant, machinery and excavators</a><a href="/insurance/" class="pmenu-all">All insurance we arrange</a></div>
     </details>
+    <!-- include:phone-link --><a class="call-link" href="tel:+61293202050"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>02 9320 2050</span></a><!-- /include:phone-link -->
     <a href="#enquire" class="btn btn-amber btn-sm">Enquire</a>
   </div>
 </header>
@@ -107,6 +109,7 @@ window.bmpTrack=function(name,p){try{gtag('event',name,p||{});if(name==='quote_r
 
 </div>
 </main>
+<!-- include:mobile-call --><a class="mcall" href="tel:+61293202050" aria-label="Call 02 9320 2050"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><!-- /include:mobile-call -->
 <a class="mcta" href="#enquire">Try to beat my premium</a>
 <footer class="ftr">
   <div class="wrap">
@@ -125,6 +128,6 @@ window.bmpTrack=function(name,p){try{gtag('event',name,p||{});if(name==='quote_r
   </div><!-- /include:footer-bottom -->
   </div>
 </footer>
-<script src="/assets/bmp-enquiry.js?v=20261214" defer></script>
+<script src="/assets/bmp-enquiry.js?v=20261214b" defer></script>
 </body>
 </html>

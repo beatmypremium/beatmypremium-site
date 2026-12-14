@@ -6,6 +6,7 @@ gtag('js',new Date());gtag('config','G-G63QT04B51');gtag('config','AW-1851620583
 window.BMP_TRACK={ADS_ID:'AW-18516205833',LEAD_LABEL:'E3yECO3518cdEInCm_1E'};
 window.bmpTrack=function(name,p){try{gtag('event',name,p||{});if(name==='quote_request'){gtag('event','generate_lead',p||{});if(BMP_TRACK.LEAD_LABEL)gtag('event','conversion',{send_to:BMP_TRACK.ADS_ID+'/'+BMP_TRACK.LEAD_LABEL});}}catch(e){}};
 (function(){try{var q=new URLSearchParams(location.search);['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){var v=q.get(k);if(v)sessionStorage.setItem('bmp_'+k,v);});}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)bmpTrack('phone_click',{page_path:location.pathname,link_class:a.className});});
 </script>
 
 <!-- CHAT: Beat My Premium AI chat and "Book a call time" link (assets/bmp-chat.js, n8n "BMP website chat agent"). -->

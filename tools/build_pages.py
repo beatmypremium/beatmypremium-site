@@ -14,6 +14,7 @@ import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://beatmypremium.com.au"
+PHONE_TEL = json.loads((pathlib.Path(__file__).resolve().parent.parent / "site.json").read_text(encoding="utf-8"))["phone_tel"]
 BANNED = [r"\bcheapest\b", r"\bguarantee(d)?\b", r"beat any", r"\bbest price\b", r"\bwe will beat\b", r"\bsave \$", r"—"]
 
 def read(p): return (ROOT / p).read_text(encoding="utf-8")
@@ -29,6 +30,7 @@ def info_pages(products):
     links = "".join(f'<li><a href="/{p["slug"]}/">{esc(p["nav"])}</a></li>' for p in products)
     contact = f'''<div class="info-grid">
 <div class="info-card"><h2>Get a quote or review your renewal</h2><p>The fastest way is the enquiry form. Tell us what you have now and attach your schedule or renewal notice if you have it. An authorised representative replies within one business day by the method you choose.</p><p><a class="btn btn-amber" href="/#quote">Try to beat my premium</a></p></div>
+<div class="info-card"><h2>Call us</h2><p><!-- include:phone-link --><!-- /include:phone-link --></p><p>Calls are answered by our team at Layden Insurance. If we miss you, leave a message or use the enquiry form and we will call you back.</p></div>
 <div class="info-card"><h2>Email us</h2><p>New quotes and renewals: <a href="mailto:quotes@beatmypremium.com.au">quotes@beatmypremium.com.au</a></p><p>General questions: <a href="mailto:info@beatmypremium.com.au">info@beatmypremium.com.au</a></p><p class="note">Please do not email card or bank details.</p></div>
 <div class="info-card"><h2>Already insured through us?</h2><p>For a claim, call the insurer on the number in your policy schedule first, then email us at <a href="mailto:info@beatmypremium.com.au">info@beatmypremium.com.au</a> so we can help you with it.</p></div>
 <div class="info-card"><h2>Something not right?</h2><p>See our <a href="/complaints/">complaints process</a>. Making a complaint is free.</p></div>
@@ -58,7 +60,7 @@ def info_pages(products):
         "contact": dict(crumb="Contact", eyebrow="Contact", h1="Contact Beat My Premium",
                         lead="Send us your renewal, ask a question or get help with a policy you hold through us.",
                         title="Contact Beat My Premium | Business and Home Insurance",
-                        meta="Contact Beat My Premium for business, property and home insurance quotes and renewals. Email quotes@beatmypremium.com.au or use the enquiry form.",
+                        meta="Contact Beat My Premium for business, property and home insurance quotes and renewals. Call 02 9320 2050, email quotes@beatmypremium.com.au or use the enquiry form.",
                         body=contact),
         "complaints": dict(crumb="Complaints", eyebrow="Complaints", h1="Complaints and dispute resolution",
                            lead="How to raise a complaint, what we will do, and where to go if you are not satisfied.",
@@ -74,7 +76,7 @@ def info_pages(products):
 def main():
     products = json.loads(read("content/products.json"))
     by_slug = {p["slug"]: p for p in products}
-    version = datetime.date.today().strftime("%Y%m%d")
+    version = "20261214b"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
     gaw = ('<aside class="gaw" role="note"><b>General advice only.</b> <!-- include:general-advice-warning --><!-- /include:general-advice-warning -->'
            " Cover and pricing depend on the insurer's assessment and the policy wording, and we cannot promise a lower premium.</aside>")
     page_tpl, form_tpl = read("templates/product-page.html"), read("templates/enquiry-form.html")
@@ -149,7 +151,7 @@ def main():
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]},
             {"@context": "https://schema.org", "@type": "Service", "name": p["nav"], "serviceType": p["product_type"],
              "description": p["meta"], "url": f"{SITE}/{p['slug']}/",
-             "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": SITE + "/"},
+             "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": SITE + "/", "telephone": PHONE_TEL},
              "areaServed": {"@type": "Country", "name": "Australia"}},
         ]
         write(p["slug"], p["seo_title"], p["meta"], body, jsonld, "Enquire")

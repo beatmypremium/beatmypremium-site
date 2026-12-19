@@ -56,7 +56,36 @@ def info_pages(products):
 <p><a class="btn btn-amber" href="/#quote">Try to beat my premium</a></p>
 <h2>Insurance we arrange</h2><ul class="related">{links}<li><a href="/insurance/">All insurance</a></li></ul>
 <p><a href="/contact/">Contact us</a> · <a href="/complaints/">Complaints</a></p>'''
+    terms = '''<h2>1. About these terms</h2>
+<p>This website, beatmypremium.com.au, is operated by Beat My Premium ("we", "us"). <!-- include:licence-line --><!-- /include:licence-line --> By using the website you agree to these terms. If you do not agree, please do not use the website.</p>
+<h2>2. General information only</h2>
+<p>The website gives general information about insurance and lets you ask us to review your cover. It does not take your objectives, financial situation or needs into account, and nothing on it is a recommendation that a product suits you. Read the <!-- include:fsg-link --><!-- /include:fsg-link --> and the policy documents before you decide, and speak with an authorised representative about your situation.</p>
+<h2>3. Quotes and cover</h2>
+<ul><li>Sending an enquiry does not put any cover in place. Your current policy stays in force until it ends or you cancel it.</li>
+<li>Any cover and price depends on the insurer's assessment and the policy wording. We will try to beat your current premium, but we cannot promise a lower premium.</li>
+<li>Cover starts only when the insurer confirms it in writing.</li></ul>
+<h2>4. Your information</h2>
+<p>Please give us full and accurate information. Wrong or missing information can affect the cover an insurer offers and whether a claim is paid. We handle your personal information in line with the <!-- include:privacy-link --><!-- /include:privacy-link -->. Please do not send card or bank details through the website or by email.</p>
+<h2>5. Contact and follow-up</h2>
+<p>We contact you about your enquiry by the method you chose on the form. You can unsubscribe from follow-up emails and SMS at any time using the link or instructions in the message.</p>
+<h2>6. Using the website</h2>
+<ul><li>Do not misuse the website, try to break its security, or submit false or automated enquiries.</li>
+<li>Content on the website, including text, graphics and logos, belongs to us or our licensors. You may view and print it for your own use only.</li>
+<li>Links to other websites, including insurers and our licensee, are for convenience. We are not responsible for their content.</li>
+<li>The website chat collects your details and answers general questions. It does not give advice or prices.</li></ul>
+<h2>7. Our responsibility</h2>
+<p>We work to keep the website accurate and available, but we cannot promise it will always be error-free or uninterrupted. To the extent the law allows, we are not liable for loss arising from your use of the website. Nothing in these terms excludes, restricts or modifies any right or remedy you have under the Australian Consumer Law that cannot be excluded.</p>
+<h2>8. Complaints</h2>
+<p>See our <a href="/complaints/">complaints page</a>.</p>
+<h2>9. Changes and governing law</h2>
+<p>We may update these terms from time to time. The version on this page applies when you use the website. These terms are governed by the laws of New South Wales.</p>
+<p class="note">Last updated 20/12/2026.</p>'''
     return {
+        "terms": dict(crumb="Website terms", eyebrow="Terms", h1="Website terms of use",
+                      lead="The rules for using beatmypremium.com.au. Any policy you take out has its own terms, set out in the policy wording.",
+                      title="Website Terms of Use | Beat My Premium",
+                      meta="Terms of use for the Beat My Premium website: general information only, how quotes and cover work, your information, and complaints.",
+                      body=terms),
         "contact": dict(crumb="Contact", eyebrow="Contact", h1="Contact Beat My Premium",
                         lead="Send us your renewal, ask a question or get help with a policy you hold through us.",
                         title="Contact Beat My Premium | Business and Home Insurance",
@@ -76,7 +105,7 @@ def info_pages(products):
 def main():
     products = json.loads(read("content/products.json"))
     by_slug = {p["slug"]: p for p in products}
-    version = "20261214b"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
+    version = "20261220a"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
     gaw = ('<aside class="gaw" role="note"><b>General advice only.</b> <!-- include:general-advice-warning --><!-- /include:general-advice-warning -->'
            " Cover and pricing depend on the insurer's assessment and the policy wording, and we cannot promise a lower premium.</aside>")
     page_tpl, form_tpl = read("templates/product-page.html"), read("templates/enquiry-form.html")
@@ -88,8 +117,8 @@ def main():
 
     def mcta(href): return f'<a class="mcta" href="{href}">Try to beat my premium</a>'
 
-    def write(slug, title, meta, body, jsonld, cta, robots="", cta_href="#enquire", out=None):
-        doc = fill(page_tpl, dict(shell, seo_title=esc(title), meta_description=esc(meta), slug=slug,
+    def write(slug, title, meta, body, jsonld, cta, robots="", cta_href="#enquire", out=None, scripts=""):
+        doc = fill(page_tpl, dict(shell, seo_title=esc(title), meta_description=esc(meta), slug=slug, page_scripts=scripts,
                                   body=body, jsonld=json.dumps(jsonld, ensure_ascii=False), nav_cta=cta,
                                   robots=("\n" + robots) if robots else "", mobile_cta=mcta(cta_href)))
         if cta_href != "#enquire":
@@ -238,13 +267,92 @@ def main():
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]}, "Get a quote", cta_href="/#quote")
 
-    urls = [""] + ["insurance"] + [p["slug"] for p in products] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["contact", "complaints"]
+    # FAQ hub: general questions in one place (content/faq.json), with FAQPage schema
+    faq = json.loads(read("content/faq.json"))
+    anchor = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    toc = '<ul class="faq-toc">' + "".join(f'<li><a href="#{anchor(sec)}">{esc(sec)}</a></li>' for sec, _ in faq) + "</ul>"
+    def faq_answer(a):
+        a = esc(a).replace("quotes@beatmypremium.com.au", '<a href="mailto:quotes@beatmypremium.com.au">quotes@beatmypremium.com.au</a>')
+        a = a.replace("info@beatmypremium.com.au", '<a href="mailto:info@beatmypremium.com.au">info@beatmypremium.com.au</a>')
+        a = a.replace("all insurance we arrange", '<a href="/insurance/">all insurance we arrange</a>')
+        a = a.replace("complaints page", '<a href="/complaints/">complaints page</a>')
+        return a
+    fbody = "".join(f'<h2 id="{anchor(sec)}">{esc(sec)}</h2><div class="faq">' + "".join(
+        f"<details><summary>{esc(q)}</summary><p>{faq_answer(a)}</p></details>" for q, a in qs) + "</div>" for sec, qs in faq)
+    fpage = (f'<section class="hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">FAQ</span></nav>'
+             f'<span class="eyebrow">FAQ</span><h1>Frequently asked questions</h1>'
+             f'<p class="lead">How Beat My Premium works, what it costs, your documents and information, and help with claims and complaints. Questions about a type of cover are answered on each insurance page and in our <a href="/guides/">guides</a>.</p></div></section>'
+             f'<div class="wrap info">{toc}{fbody}<h2>Still have a question?</h2><p>Open the chat, <a href="/contact/">contact us</a>, or <a href="/search/">search the site</a>.</p>'
+             f'<p><a class="btn btn-amber" href="/#quote">Try to beat my premium</a></p>{gaw}<p style="height:56px"></p></div>')
+    write("faq", "FAQ: How Beat My Premium Works | Beat My Premium",
+          "Answers about Beat My Premium: how a premium review works, cost and obligation, documents and privacy, claims and complaints. General information only.",
+          fpage, [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "FAQ", "item": SITE + "/faq/"}]},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                  {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, qs in faq for q, a in qs]}],
+          "Get a quote", cta_href="/#quote")
+
+    # site search page (the index is written after build.py has stamped every page)
+    spage = ('<section class="hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Search</span></nav>'
+             '<h1>Search Beat My Premium</h1>'
+             '<form class="sr-form" role="search" action="/search/" method="get" onsubmit="return false"><label for="sr-q" class="sr-only">Search this site</label>'
+             '<input type="search" id="sr-q" name="q" placeholder="Try: public liability, landlord, excess, renewal, complaint" autocomplete="off" autofocus></form></div></section>'
+             '<div class="wrap info"><p id="sr-status" role="status" aria-live="polite">Type a word above. Results appear as you type.</p><ol id="sr-list" class="sr-list"></ol>'
+             '<noscript><p>Search needs JavaScript. You can also browse the <a href="/faq/">FAQ</a>, the <a href="/guides/">guides</a> or <a href="/insurance/">all insurance</a>.</p></noscript>'
+             f'<p style="height:56px"></p></div>')
+    write("search", "Search | Beat My Premium", "Search the Beat My Premium website for insurance types, guides, FAQs and contact details.",
+          spage, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Search", "item": SITE + "/search/"}]},
+          "Get a quote", cta_href="/#quote", robots='<meta name="robots" content="noindex, follow">',
+          scripts=f'\n<script src="/assets/bmp-search.js?v={version}" defer></script>')
+
+    urls = [""] + ["insurance"] + [p["slug"] for p in products] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["faq", "contact", "complaints", "terms"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u + '/' if u else ''}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     print("wrote sitemap.xml")
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
+    build_search_index(urls)
+
+
+def build_search_index(urls):
+    """assets/search-index.json: one entry per page section (split at h2), from the stamped pages."""
+    from html.parser import HTMLParser
+    class P(HTMLParser):
+        SKIP = {"script", "style", "nav", "header", "footer", "noscript", "form", "svg", "aside"}
+        def __init__(self):
+            super().__init__(); self.depth = 0; self.title = ""; self.in_title = False; self.in_h = None
+            self.secs = [["", []]]; self.h1 = ""
+        def handle_starttag(self, tag, a):
+            if tag in self.SKIP: self.depth += 1
+            if tag == "title": self.in_title = True
+            if tag in ("h1", "h2") and not self.depth: self.in_h = tag; self.hbuf = []
+        def handle_endtag(self, tag):
+            if tag in self.SKIP and self.depth: self.depth -= 1
+            if tag == "title": self.in_title = False
+            if tag == self.in_h:
+                h = " ".join("".join(self.hbuf).split())
+                if self.in_h == "h1": self.h1 = h
+                else: self.secs.append([h, []])
+                self.in_h = None
+        def handle_data(self, d):
+            if self.in_title: self.title += d
+            elif self.in_h: self.hbuf.append(d)
+            elif not self.depth: self.secs[-1][1].append(d)
+    out = []
+    for u in urls:
+        f = ROOT / (u + "/index.html" if u else "index.html")
+        pr = P(); pr.feed(f.read_text(encoding="utf-8"))
+        page = pr.h1 or pr.title.split("|")[0].strip()
+        for h, parts in pr.secs:
+            t = " ".join(" ".join(parts).split())
+            if len(t) < 40: continue
+            out.append({"u": "/" + (u + "/" if u else ""), "p": page, "h": h or page, "t": t[:1500]})
+    (ROOT / "assets" / "search-index.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"wrote assets/search-index.json ({len(out)} entries)")
 
 if __name__ == "__main__":
     main()

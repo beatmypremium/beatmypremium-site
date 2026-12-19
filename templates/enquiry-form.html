@@ -7,10 +7,12 @@
       <div class="row2"><label>First name *<input name="firstName" autocomplete="given-name" required></label><label>Last name *<input name="lastName" autocomplete="family-name" required></label></div>
       <div class="row2"><label>Email *<input name="email" type="email" autocomplete="email" required></label><label>Mobile *<input name="phone" type="tel" autocomplete="tel" required placeholder="0412 345 678"></label></div>
       {{company_field}}
-      <div class="row2"><label>Postcode *<input name="postcode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label><label>Renewal or start date<input name="renewalDate" type="date"></label></div>
+      <div class="row2"><label class="sg-host">Suburb<input name="suburb" autocomplete="address-level2" placeholder="Start typing, then pick"></label><label>Postcode *<input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" required></label></div>
+      <input type="hidden" name="state" value="">
+      <label>Renewal or start date<input name="renewalDate" type="date"></label>
       <label>Current annual premium (if known)<input name="currentPremium" inputmode="decimal" placeholder="e.g. 2400"></label>
       <label>{{message_label}}<textarea name="message" rows="4" placeholder="{{message_placeholder}}"></textarea></label>
-      <label>Upload your current schedule or renewal notice (optional)<input name="files" type="file" accept=".pdf,image/*" multiple class="enq-file"><span class="enq-hint">PDF or photo, up to 10 files. It lets us compare like for like.</span></label>
+      <label>Upload your current schedule or renewal notice (optional)<input name="files" type="file" accept=".pdf,image/*" multiple class="enq-file"><span class="enq-hint">PDF or photo, up to 10 files. It lets us compare like for like.</span><ul class="enq-files" aria-live="polite"></ul></label>
       <fieldset class="cm"><legend>How should we contact you? *</legend>
         <label class="inl"><input type="radio" name="contactMethod" value="Phone call" required> Phone call</label>
         <label class="inl"><input type="radio" name="contactMethod" value="Email"> Email</label>

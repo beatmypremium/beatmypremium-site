@@ -61,12 +61,13 @@
     '.bmpc-form .bmpc-err{color:#B42318;font-size:12.5px}' +
     '.bmpc-form button{background:#0A1C33;color:#fff;border:0;border-radius:8px;padding:10px;font:800 14px ' + F + ';cursor:pointer}' +
     '@media (max-width:520px){.bmpc-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}.bmpc-btn{right:12px;bottom:12px;padding:12px 14px}.bmpc-btn span{display:none}}' +
+    '@media (max-width:980px){.bmpc-btn.bmpc-up{bottom:80px}}' +
     '@media print{.bmpc-btn,.bmpc-panel{display:none!important}}';
   var styleEl = document.createElement('style'); styleEl.textContent = css; document.head.appendChild(styleEl);
 
   var ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z" fill="currentColor"/></svg>';
   var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'bmpc-btn'; btn.setAttribute('aria-label', 'Open chat: ask a question');
+  btn.type = 'button'; btn.className = 'bmpc-btn' + (document.querySelector('.mcta') ? ' bmpc-up' : ''); btn.setAttribute('aria-label', 'Open chat: ask a question');
   btn.innerHTML = ICON + '<span>Ask a question</span>';
   var panel = document.createElement('div');
   panel.className = 'bmpc-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Beat My Premium AI assistant chat');

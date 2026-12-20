@@ -105,7 +105,7 @@ def info_pages(products):
 def main():
     products = json.loads(read("content/products.json"))
     by_slug = {p["slug"]: p for p in products}
-    version = "20261220a"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
+    version = "20261220b"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
     gaw = ('<aside class="gaw" role="note"><b>General advice only.</b> <!-- include:general-advice-warning --><!-- /include:general-advice-warning -->'
            " Cover and pricing depend on the insurer's assessment and the policy wording, and we cannot promise a lower premium.</aside>")
     page_tpl, form_tpl = read("templates/product-page.html"), read("templates/enquiry-form.html")
@@ -137,6 +137,11 @@ def main():
     guides = json.loads(read("content/guides.json"))
     states = json.loads(read("content/states.json"))
     ST, state_pages = states["states"], states["pages"]
+    trades = json.loads(read("content/trades.json"))["trades"]
+    trade_slug = lambda t: "public-liability-insurance-" + t["slug"]
+    def trade_links(skip=None):
+        return ("<h2>Public liability by trade or activity</h2><ul class=\"related\">" + "".join(
+            f'<li><a href="/{trade_slug(t)}/">{esc(t["title"])}</a></li>' for t in trades if t["slug"] != skip) + "</ul>")
     state_slug = lambda base, code: f"{base}-{code}"
     def state_links(base, skip=None):
         codes = [c for c in state_pages.get(base, []) if c != skip]
@@ -177,6 +182,7 @@ def main():
 <h2>Other insurance we arrange</h2><ul class="related">{related}<li><a href="/insurance/">All insurance</a></li></ul>
 {guide_links}
 {state_links(p["slug"])}
+{trade_links() if p["slug"] == "public-liability-insurance" else ""}
 {gaw}
 </div>
 {form}
@@ -291,6 +297,63 @@ def main():
                  "areaServed": {"@type": "State", "name": st["name"]}},
             ]
             write(slug, title, meta, body, jsonld, "Enquire")
+
+    # trade pages (content/trades.json): public liability for a specific trade
+    pl = by_slug["public-liability-insurance"]
+    for t in trades:
+        slug = trade_slug(t)
+        h1 = t.get("h1") or f"Public liability insurance for {t['plural']}"
+        title = f"Public Liability Insurance for {t.get('title_tag') or t['title']} | Quotes Reviewed | Beat My Premium"
+        meta = (f"Public liability insurance for {t['plural']} in Australia: the claims it is designed for, what insurers ask, "
+                "and the limits clients, venues and councils require. Send your policy and we will try to beat your premium.")
+        form = fill(form_tpl, dict(form_heading="Get your public liability reviewed", product_type=esc(pl["product_type"]),
+                                   company_field='<label>Business or company name<input name="company" autocomplete="organization"></label>',
+                                   message_label=esc(pl["msg"]), message_placeholder=esc(t["title"] + ": your work, turnover, limit required")))
+        ul = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        also = "".join(f'<div class="card"><h3><a href="/{l}/">{esc(a)}</a></h3><p>{esc(b)}</p></div>' for a, b, l in t["also"])
+        faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faqs"])
+        guides_for = [g for g in guides if "public-liability-insurance" in g["products"]]
+        body = f'''<section class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/public-liability-insurance/">Public liability</a> / <span aria-current="page">{esc(t["title"])}</span></nav>
+<span class="eyebrow">Public liability · {esc(t["title"])}</span>
+<h1>{esc(h1)}</h1>
+<p class="lead">{esc(t["lead"])}</p>
+<div class="hero-actions"><a href="#enquire" class="btn btn-amber">Try to beat my premium</a><a href="#how" class="btn btn-ghost">How it works</a></div>
+<ul class="ticks">{"".join(f"<li>{esc(x)}</li>" for x in pl["ticks"])}</ul>
+</div></section>
+<div class="wrap grid">
+<div class="content">
+<h2>Claims public liability is designed for</h2>
+<p>Public liability is designed for claims that your business activities injured someone or damaged their property. For {esc(t["plural"])}, common examples are:</p>{ul(t["risks"])}
+<p class="note">Whether a claim is covered depends on the policy wording. Injury to your own workers is a workers compensation matter, not public liability.</p>
+<h2>What an insurer will ask {esc(t["plural"])}</h2>{ul(t["asks"])}
+<p>The more accurately you describe what you do, the better the comparison. Leaving out work you do can affect a claim.</p>
+<h2>Limits and contracts</h2>
+<p>{esc(t.get("limits") or "Builders, head contractors, councils and commercial clients usually set a minimum limit, commonly $5 million, $10 million or $20 million, and may ask for a certificate of currency before you start. Check your contracts before you choose a limit.")}</p>
+<h2>Other cover {esc(t["plural"])} often hold</h2><div class="cards">{also}</div>
+<h2 id="how">How it works</h2>
+<ol class="steps"><li><b>Send us your current cover.</b> Use the form on this page and attach your schedule or renewal notice if you have it.</li><li><b>An authorised representative reviews it.</b> They contact you by the method you choose and approach insurers.</li><li><b>You decide.</b> If they can offer an alternative, you get the details and the policy documents to read. If they cannot beat your current premium, they will tell you. No obligation either way.</li></ol>
+<h2>Common questions</h2><div class="faq">{faq_html}</div>
+{trade_links(skip=t["slug"])}
+{state_links("public-liability-insurance")}
+<h2>Guides</h2><ul class="related">{"".join(f'<li><a href="/guides/{g["slug"]}/">{esc(g["nav"])}</a></li>' for g in guides_for)}</ul>
+{gaw}
+</div>
+{form}
+</div>'''
+        url = f"{SITE}/{slug}/"
+        jsonld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Public liability", "item": SITE + "/public-liability-insurance/"},
+                {"@type": "ListItem", "position": 3, "name": t["title"], "item": url}]},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faqs"]]},
+            {"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": pl["product_type"], "description": meta, "url": url,
+             "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": SITE + "/", "telephone": PHONE_TEL},
+             "areaServed": {"@type": "Country", "name": "Australia"}},
+        ]
+        write(slug, title, meta, body, jsonld, "Enquire")
 
     # hub
     tiles = "".join(f'<a href="/{p["slug"]}/"><h2>{esc(p["nav"])}</h2><p>{esc(p["meta"].split(". ")[0])}.</p></a>' for p in products)
@@ -415,7 +478,7 @@ def main():
           "Get a quote", cta_href="/#quote", robots='<meta name="robots" content="noindex, follow">',
           scripts=f'\n<script src="/assets/bmp-search.js?v={version}" defer></script>')
 
-    urls = [""] + ["insurance"] + [p["slug"] for p in products] + [state_slug(b, c) for b, cs in state_pages.items() for c in cs] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["faq", "contact", "complaints", "terms"]
+    urls = [""] + ["insurance"] + [p["slug"] for p in products] + [state_slug(b, c) for b, cs in state_pages.items() for c in cs] + [trade_slug(t) for t in trades] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["faq", "contact", "complaints", "terms"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u + '/' if u else ''}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")

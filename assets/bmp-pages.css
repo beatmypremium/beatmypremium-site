@@ -154,3 +154,4 @@ img{max-width:100%}
 /* FAQ hub */
 .info .faq-toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px 0;list-style:none;padding:0}
 .faq-toc a{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}
+.consent{flex-wrap:wrap}.consent .consent-text{flex:1 1 0;min-width:0}.consent .fmsg{flex-basis:100%;margin-left:26px}

@@ -1,0 +1,39 @@
+{
+ "_note": "State pages for public liability and landlord insurance. Built by tools/build_pages.py. Keyword volumes: Ubersuggest Australia, 20/12/2026 (record only, not shown on pages).",
+ "states": {
+  "nsw": {"name": "New South Wales", "short": "NSW",
+   "towns": "Sydney, Newcastle, Wollongong, the Central Coast and regional centres such as Dubbo, Tamworth, Orange and Wagga Wagga",
+   "wc": "In NSW most employers insure their workers through icare, the state's workers compensation insurer.",
+   "strata": "owners corporation", "bond": "NSW Fair Trading (Rental Bonds Online)", "tribunal": "the NSW Civil and Administrative Tribunal (NCAT)", "act": "Residential Tenancies Act 2010 (NSW)",
+   "weather": "Storm, hail, bushfire and flood risk varies a lot across NSW, from coastal storms in Sydney and the Hunter to bushfire-prone areas on the urban fringe and flood plains along inland rivers. Insurers rate each address on its own."},
+  "vic": {"name": "Victoria", "short": "VIC",
+   "towns": "Melbourne, Geelong, Ballarat, Bendigo and regional centres such as Shepparton, Mildura, Warrnambool and the Latrobe Valley",
+   "wc": "In Victoria employers insure their workers through WorkSafe Victoria, the state's workers compensation scheme.",
+   "strata": "owners corporation", "bond": "the Residential Tenancies Bond Authority (RTBA)", "tribunal": "the Victorian Civil and Administrative Tribunal (VCAT)", "act": "Residential Tenancies Act 1997 (Vic)",
+   "weather": "Storm and hail in Melbourne, bushfire in the ranges and the country, and riverine flooding in parts of northern and western Victoria all affect how insurers rate an address."},
+  "qld": {"name": "Queensland", "short": "QLD",
+   "towns": "Brisbane, the Gold Coast, the Sunshine Coast, Toowoomba, Townsville, Cairns and regional centres such as Mackay, Rockhampton and Bundaberg",
+   "wc": "In Queensland employers insure their workers through WorkCover Queensland, the state's workers compensation insurer.",
+   "strata": "body corporate", "bond": "the Residential Tenancies Authority (RTA)", "tribunal": "the Queensland Civil and Administrative Tribunal (QCAT)", "act": "Residential Tenancies and Rooming Accommodation Act 2008 (Qld)",
+   "weather": "Cyclone risk in north Queensland, flood risk in parts of Brisbane and the south-east, and storm and hail across the state all affect how insurers rate an address. When a cyclone or major flood is forecast, insurers often stop accepting new policies in the affected area until it passes, so arrange cover well before the storm season."},
+  "wa": {"name": "Western Australia", "short": "WA",
+   "towns": "Perth, Mandurah, Bunbury and regional centres such as Geraldton, Kalgoorlie, Albany, Karratha and Broome",
+   "wc": "In Western Australia employers buy workers compensation from an approved private insurer, and the scheme is regulated by WorkCover WA.",
+   "strata": "strata company", "bond": "the Bonds Administrator at Consumer Protection WA", "tribunal": "the Magistrates Court of Western Australia", "act": "Residential Tenancies Act 1987 (WA)",
+   "weather": "Cyclone risk in the north of the state, from the Pilbara to the Kimberley, storm and bushfire around Perth and the South West, and long distances between towns all affect how insurers rate an address. When a cyclone is forecast, insurers often stop accepting new policies in the affected area until it passes."},
+  "sa": {"name": "South Australia", "short": "SA",
+   "towns": "Adelaide and regional centres such as Mount Gambier, Whyalla, Port Augusta, Port Lincoln and Murray Bridge",
+   "wc": "In South Australia employers insure their workers through ReturnToWorkSA, the state's return to work scheme.",
+   "strata": "strata or community corporation", "bond": "Consumer and Business Services (CBS)", "tribunal": "the South Australian Civil and Administrative Tribunal (SACAT)", "act": "Residential Tenancies Act 1995 (SA)",
+   "weather": "Bushfire in the Adelaide Hills and on the Fleurieu and Eyre peninsulas, storm damage, and flooding along the River Murray in some years all affect how insurers rate an address."},
+  "tas": {"name": "Tasmania", "short": "TAS",
+   "towns": "Hobart, Launceston, Devonport, Burnie and regional towns across the state",
+   "wc": "In Tasmania employers buy workers compensation from a licensed insurer, and the scheme is regulated by WorkSafe Tasmania.",
+   "strata": "body corporate", "bond": "", "tribunal": "", "act": "",
+   "weather": "Bushfire and storm risk varies across Tasmania, and insurers rate each address on its own."}
+ },
+ "pages": {
+  "public-liability-insurance": ["nsw", "qld", "vic", "wa", "sa", "tas"],
+  "landlord-insurance": ["nsw", "qld", "vic", "wa", "sa"]
+ }
+}

@@ -111,3 +111,46 @@ img{max-width:100%}
   .mcta{left:76px}
 }
 @media(max-width:620px){.hdr .call-link{display:none}}
+/* MDS parity pass 2 (20/12/2026): header fit, search, clearer form answers and errors, suburb lookup */
+.brand-name{white-space:nowrap}
+.hsearch{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--navy)}
+.hsearch:hover{background:var(--bg-soft)}
+.hdr .hsearch+.call-link{margin-left:0}
+@media(max-width:620px){.hdr-in{gap:8px}.brand svg{width:30px;height:30px}.brand-name{font-size:18px}.pmenu summary{font-size:15px}}
+@media(max-width:360px){.brand-name{font-size:16px}}
+/* contact method as large tap targets */
+.cm{display:flex;flex-wrap:wrap;gap:8px}.cm legend{width:100%}
+.cm .inl{min-height:46px;padding:0 16px;margin:0!important;border:1.5px solid var(--border);border-radius:999px;background:#fff;font-weight:600!important;cursor:pointer}
+.cm .inl:has(input:checked){border-color:var(--amber-deep);background:var(--amber-soft)}
+.cm .inl input{width:19px;height:19px;accent-color:var(--amber-deep);margin:0}
+/* file picker with a real button and the chosen files listed */
+.enq-file{padding:10px!important;color:var(--muted)}
+.enq-file::file-selector-button{margin-right:12px;padding:9px 14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.enq-files{list-style:none;margin:6px 0 0;padding:0;font-size:13px;font-weight:500;color:var(--ink)}
+.enq-files li{padding:3px 0}.enq-files li::before{content:"📄 "}
+/* errors: boxed summary plus the field itself marked */
+.enq-err{font-weight:600;border:1px solid #F1B7B0;border-left:4px solid #B42318}
+.bmp-enquiry .bad input,.bmp-enquiry input.bad,.bmp-enquiry .cm.bad .inl{border-color:#B42318!important;background:#FFF7F6!important}
+.consent.bad{outline:2px solid #B42318;outline-offset:4px;border-radius:6px}
+.fmsg{display:block;color:#B42318;font-size:12.5px;font-weight:600;margin-top:4px}
+/* readable small print */
+.consent{font-size:13.5px!important;line-height:1.55}
+.enq-docs,.enq-hint{font-size:13px!important}
+.note{font-size:14px}
+/* suburb lookup */
+.sg-wrap{position:relative}
+.sg{position:absolute;left:0;right:0;top:100%;z-index:60;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);max-height:264px;overflow:auto}
+.sg li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.sg li span{font-weight:500;font-size:13.5px;color:var(--muted);white-space:nowrap}.sg li.on,.sg li:hover{background:var(--amber-soft)}
+/* site search */
+.sr-form input{width:100%;max-width:640px;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;background:#fff}
+.sr-form input:focus{outline:none;border-color:var(--amber)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#sr-status{color:var(--muted);margin:8px 0 16px}
+.sr-list{list-style:none;margin:0!important;padding:0}
+.sr-list li{background:#fff;border:1px solid var(--border);border-radius:var(--r-sm);padding:16px 18px;margin-bottom:10px}
+.sr-list a{font-weight:700;font-size:17px}.sr-page{display:block;font-size:13px;color:var(--muted)}
+.sr-list p{margin:6px 0 0;font-size:14.5px}.sr-list mark{background:var(--amber-soft);color:inherit;padding:0;border-radius:2px}
+/* FAQ hub */
+.info .faq-toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px 0;list-style:none;padding:0}
+.faq-toc a{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}

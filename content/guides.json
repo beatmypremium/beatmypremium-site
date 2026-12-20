@@ -122,5 +122,88 @@
       ["Do I need to cancel my current policy first?", "No. Keep your current policy until you have decided and any new cover has started."],
       ["How do I send my documents?", "Use the enquiry form on any insurance page, then reply to our email with your schedule or renewal notice attached."]
     ]
+  },
+  {
+    "slug": "what-does-landlord-insurance-cover",
+    "nav": "What does landlord insurance cover?",
+    "seo_title": "What Does Landlord Insurance Cover? A Plain Guide | Beat My Premium",
+    "meta": "What landlord insurance usually covers in Australia: building, contents, tenant damage, loss of rent and liability, plus the common exclusions to check. General information only.",
+    "h1": "What does landlord insurance cover?",
+    "lead": "The parts of a typical landlord policy, what each is designed for, and the exclusions worth checking before you renew.",
+    "products": ["landlord-insurance", "strata-insurance", "home-and-contents-insurance"],
+    "sections": [
+      ["The short version", ["Landlord insurance is designed for a home you rent out. Depending on the policy, it can combine cover for the building, your contents in the property, loss of rent, damage caused by tenants and legal liability.", "Policies differ a lot between insurers, so the wording decides what is covered, not the name of the policy."]],
+      ["Building cover", ["Designed for damage to the structure, such as fire, storm, water damage and impact. If the property is a unit, the building is usually insured by the owners corporation under the strata policy, so the landlord policy may only cover contents and the landlord risks."]],
+      ["Landlord contents", ["Designed for items you own and leave in the property for tenants to use, such as carpets, curtains, blinds and appliances. Check how the policy values them and whether there is a limit per item."]],
+      ["Tenant risks", ["Loss of rent, for example when a tenant stops paying or the home cannot be lived in after an insured event.", "Malicious damage or intentional damage by a tenant or their guests.", "Accidental damage by a tenant, where the policy includes it.", "Each of these usually has its own limit, waiting period or excess, and conditions such as using a licensed property manager or doing routine inspections."]],
+      ["Legal liability", ["Designed for claims that someone was injured or their property was damaged at your rental and you are legally responsible. Check the limit of liability in your schedule."]],
+      ["Common exclusions to check", ["Wear and tear, gradual deterioration and maintenance issues.", "Damage from mould, damp or pests unless caused by an insured event.", "Rent arrears where the lease or bond was not managed as the policy requires.", "Periods when the property is vacant beyond the number of days the policy allows.", "Flood, depending on the insurer and the location."]]
+    ],
+    "faqs": [
+      ["Is landlord insurance compulsory?", "It is not required by law, but a lender may require building cover on a mortgaged property, and strata buildings must be insured by the owners corporation."],
+      ["Does landlord insurance cover the building in a strata unit?", "Usually not. The strata policy covers the building. A landlord policy for a unit is generally for your contents, loss of rent and tenant risks. Check both policies."],
+      ["Can you review my current landlord policy?", "Yes. Send us your schedule or renewal notice and an authorised representative will look at it and try to beat your current premium, with no obligation."]
+    ]
+  },
+  {
+    "slug": "landlord-insurance-vs-home-insurance",
+    "nav": "Landlord insurance vs home insurance",
+    "seo_title": "Landlord Insurance vs Home Insurance: What Is the Difference? | Beat My Premium",
+    "meta": "The difference between landlord insurance and home insurance, why a home policy may not cover a rented property, and what to tell your insurer when you start renting it out.",
+    "h1": "Landlord insurance vs home insurance: what is the difference?",
+    "lead": "Why a standard home policy is built for owner-occupiers, and what changes when you rent the property out.",
+    "products": ["landlord-insurance", "home-and-contents-insurance"],
+    "sections": [
+      ["The short version", ["Home insurance is generally designed for a home you live in. Landlord insurance is designed for a home you rent to tenants, and can add cover for loss of rent and damage by tenants.", "If you move out and rent the property, tell your insurer. Many home policies limit or exclude cover when the home is tenanted, and not telling the insurer can affect a claim."]],
+      ["What home insurance is built for", ["Building cover for the home you live in.", "Contents cover for your own belongings.", "Legal liability for you and your household at the property."]],
+      ["What landlord insurance adds", ["Loss of rent after an insured event or, in some policies, when a tenant defaults.", "Malicious or intentional damage by tenants.", "Landlord contents, such as carpets and appliances you provide.", "Liability as the owner of a rented property."]],
+      ["When you change from living there to renting it out", ["Tell your current insurer before the tenants move in.", "Ask whether your policy covers a tenanted property and on what conditions.", "Compare a landlord policy if it does not.", "Keep your cover continuous so there is no gap between policies."]]
+    ],
+    "faqs": [
+      ["Can I keep my home policy if I rent out a room?", "It depends on the insurer. Some home policies allow a boarder under conditions, others do not. Tell your insurer and check the wording."],
+      ["Is landlord insurance more expensive than home insurance?", "It covers different risks, so the premium is set differently. Each insurer prices it on the property, location, cover chosen and claims history."],
+      ["Can you compare both for me?", "Yes. Send us your current schedule and tell us how the property is used, and an authorised representative will come back to you."]
+    ]
+  },
+  {
+    "slug": "professional-indemnity-vs-public-liability",
+    "nav": "Professional indemnity vs public liability",
+    "seo_title": "Professional Indemnity vs Public Liability: The Difference | Beat My Premium",
+    "meta": "Professional indemnity vs public liability insurance explained: what each is designed for, who usually needs one or both, and what to check in your contracts. General information only.",
+    "h1": "Professional indemnity vs public liability: what is the difference?",
+    "lead": "Two covers that are often confused. One is aimed at injury and property damage, the other at financial loss from your advice or service.",
+    "products": ["professional-indemnity-insurance", "public-liability-insurance", "business-insurance"],
+    "sections": [
+      ["The short version", ["Public liability insurance is designed for claims that your business caused injury to someone or damage to their property.", "Professional indemnity insurance is designed for claims that a client or third party lost money because of a mistake, omission or breach of duty in your professional advice or services."]],
+      ["Examples of the difference", ["A customer trips on a cable at your premises and is injured: generally a public liability matter.", "A client says your design or advice was wrong and cost them money to fix: generally a professional indemnity matter.", "The policy wording, not the example, decides whether a claim is covered."]],
+      ["Who usually has which", ["Trades, retailers, hospitality and most businesses that deal with the public usually hold public liability.", "Consultants, designers, engineers, accountants, IT and health professionals usually hold professional indemnity, and often public liability too.", "Many businesses need both, for example a consultant who also visits client sites."]],
+      ["How the policies work differently", ["Public liability is usually written on an occurrence basis: the policy in force when the injury or damage happened responds.", "Professional indemnity is usually written on a claims-made basis: the policy in force when the claim is made responds, which is why continuous cover and the retroactive date matter."]],
+      ["What to check", ["The limits your contracts, licence or professional body require.", "Whether your current policy names all the services you actually provide.", "Whether you need both covers or a combined policy."]]
+    ],
+    "faqs": [
+      ["Can I get both in one policy?", "Some insurers offer combined policies for certain occupations. Whether that suits you depends on your services and contract requirements."],
+      ["Is professional indemnity compulsory?", "For some professions, yes, under registration or licensing rules. For others it is a contract requirement rather than a law."],
+      ["Can you check whether I need one or both?", "An authorised representative can go through your services and contracts with you. Send us your current schedules to start."]
+    ]
+  },
+  {
+    "slug": "what-affects-business-insurance-cost",
+    "nav": "What affects the cost of business insurance?",
+    "seo_title": "What Affects the Cost of Business Insurance? | Beat My Premium",
+    "meta": "The factors insurers weigh when they price business insurance in Australia: what you do, turnover, location, claims history, cover limits and excess. General information, no prices quoted.",
+    "h1": "What affects the cost of business insurance?",
+    "lead": "The information insurers use to price a business pack, and the parts of your renewal worth checking before you accept it.",
+    "products": ["business-insurance", "public-liability-insurance", "commercial-property-insurance"],
+    "sections": [
+      ["The short version", ["There is no standard price for business insurance. Each insurer sets its premium from the information you give it, so two similar businesses can be quoted very differently.", "We do not quote prices on this website. An authorised representative can approach insurers with your details."]],
+      ["What insurers look at", ["What your business does, described accurately. The occupation is often the biggest single factor.", "Turnover, wages and the number of staff.", "Where you operate, and the construction and security of your premises.", "The value of buildings, contents, stock and equipment you insure.", "Your claims history and how long you have been in business.", "The covers, limits and excess you choose."]],
+      ["Renewal checks worth doing", ["Check the business description still matches what you do.", "Check sums insured against current replacement values, not what you paid years ago.", "Check whether the excess changed.", "Check covers you pay for but no longer need, and covers you need but do not have."]],
+      ["Why accurate details matter", ["Under-describing your business or under-insuring to lower the premium can leave you without cover when you claim. Give insurers full and accurate information."]]
+    ],
+    "faqs": [
+      ["Why did my premium go up when nothing changed?", "Insurers review their pricing across all customers, and costs such as reinsurance, claims and natural disasters affect it. That is a good time to have your renewal compared."],
+      ["Does a higher excess lower the premium?", "Often it does, but you pay more of each claim yourself. Choose an excess you could afford to pay."],
+      ["Can you try to beat my renewal?", "Yes. Send us your renewal notice and an authorised representative will approach insurers. If they cannot beat your current premium, they will tell you."]
+    ]
   }
 ]

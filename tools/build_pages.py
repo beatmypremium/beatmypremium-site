@@ -105,7 +105,7 @@ def info_pages(products):
 def main():
     products = json.loads(read("content/products.json"))
     by_slug = {p["slug"]: p for p in products}
-    version = "20261220a"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
+    version = "20261220b"  # bump when assets/bmp-pages.css or bmp-enquiry.js changes
     gaw = ('<aside class="gaw" role="note"><b>General advice only.</b> <!-- include:general-advice-warning --><!-- /include:general-advice-warning -->'
            " Cover and pricing depend on the insurer's assessment and the policy wording, and we cannot promise a lower premium.</aside>")
     page_tpl, form_tpl = read("templates/product-page.html"), read("templates/enquiry-form.html")
@@ -140,7 +140,7 @@ def main():
     trades = json.loads(read("content/trades.json"))["trades"]
     trade_slug = lambda t: "public-liability-insurance-" + t["slug"]
     def trade_links(skip=None):
-        return ("<h2>Public liability by trade</h2><ul class=\"related\">" + "".join(
+        return ("<h2>Public liability by trade or activity</h2><ul class=\"related\">" + "".join(
             f'<li><a href="/{trade_slug(t)}/">{esc(t["title"])}</a></li>' for t in trades if t["slug"] != skip) + "</ul>")
     state_slug = lambda base, code: f"{base}-{code}"
     def state_links(base, skip=None):
@@ -302,10 +302,10 @@ def main():
     pl = by_slug["public-liability-insurance"]
     for t in trades:
         slug = trade_slug(t)
-        h1 = f"Public liability insurance for {t['plural']}"
-        title = f"Public Liability Insurance for {t['title']} | Quotes Reviewed | Beat My Premium"
+        h1 = t.get("h1") or f"Public liability insurance for {t['plural']}"
+        title = f"Public Liability Insurance for {t.get('title_tag') or t['title']} | Quotes Reviewed | Beat My Premium"
         meta = (f"Public liability insurance for {t['plural']} in Australia: the claims it is designed for, what insurers ask, "
-                "and the limits contracts require. Send your policy and we will try to beat your premium.")
+                "and the limits clients, venues and councils require. Send your policy and we will try to beat your premium.")
         form = fill(form_tpl, dict(form_heading="Get your public liability reviewed", product_type=esc(pl["product_type"]),
                                    company_field='<label>Business or company name<input name="company" autocomplete="organization"></label>',
                                    message_label=esc(pl["msg"]), message_placeholder=esc(t["title"] + ": your work, turnover, limit required")))
@@ -324,12 +324,12 @@ def main():
 <div class="wrap grid">
 <div class="content">
 <h2>Claims public liability is designed for</h2>
-<p>Public liability is designed for claims that your work injured someone or damaged their property. For {esc(t["plural"])}, common examples are:</p>{ul(t["risks"])}
+<p>Public liability is designed for claims that your business activities injured someone or damaged their property. For {esc(t["plural"])}, common examples are:</p>{ul(t["risks"])}
 <p class="note">Whether a claim is covered depends on the policy wording. Injury to your own workers is a workers compensation matter, not public liability.</p>
 <h2>What an insurer will ask {esc(t["plural"])}</h2>{ul(t["asks"])}
-<p>The more accurately you describe your work, the better the comparison. Leaving out work you do can affect a claim.</p>
+<p>The more accurately you describe what you do, the better the comparison. Leaving out work you do can affect a claim.</p>
 <h2>Limits and contracts</h2>
-<p>Builders, head contractors, councils and commercial clients usually set a minimum limit, commonly $5 million, $10 million or $20 million, and may ask for a certificate of currency before you start. Check your contracts before you choose a limit.</p>
+<p>{esc(t.get("limits") or "Builders, head contractors, councils and commercial clients usually set a minimum limit, commonly $5 million, $10 million or $20 million, and may ask for a certificate of currency before you start. Check your contracts before you choose a limit.")}</p>
 <h2>Other cover {esc(t["plural"])} often hold</h2><div class="cards">{also}</div>
 <h2 id="how">How it works</h2>
 <ol class="steps"><li><b>Send us your current cover.</b> Use the form on this page and attach your schedule or renewal notice if you have it.</li><li><b>An authorised representative reviews it.</b> They contact you by the method you choose and approach insurers.</li><li><b>You decide.</b> If they can offer an alternative, you get the details and the policy documents to read. If they cannot beat your current premium, they will tell you. No obligation either way.</li></ol>

@@ -135,6 +135,15 @@ def main():
         print("wrote", out.relative_to(ROOT))
 
     guides = json.loads(read("content/guides.json"))
+    states = json.loads(read("content/states.json"))
+    ST, state_pages = states["states"], states["pages"]
+    state_slug = lambda base, code: f"{base}-{code}"
+    def state_links(base, skip=None):
+        codes = [c for c in state_pages.get(base, []) if c != skip]
+        if not codes: return ""
+        label = by_slug[base]["nav"]
+        return ("<h2>" + esc(label) + " by state</h2><ul class=\"related\">" + "".join(
+            f'<li><a href="/{state_slug(base, c)}/">{esc(label)} {ST[c]["short"]}</a></li>' for c in codes) + "</ul>")
     reviewed = datetime.date.today().strftime("%d/%m/%Y")
 
     for p in products:
@@ -167,6 +176,7 @@ def main():
 <h2>Common questions</h2><div class="faq">{faqs}</div>
 <h2>Other insurance we arrange</h2><ul class="related">{related}<li><a href="/insurance/">All insurance</a></li></ul>
 {guide_links}
+{state_links(p["slug"])}
 {gaw}
 </div>
 {form}
@@ -184,6 +194,103 @@ def main():
              "areaServed": {"@type": "Country", "name": "Australia"}},
         ]
         write(p["slug"], p["seo_title"], p["meta"], body, jsonld, "Enquire")
+
+    # state pages (content/states.json): same form and disclosures, content specific to each state
+    for base, codes in state_pages.items():
+        p = by_slug[base]
+        for code in codes:
+            st = ST[code]
+            slug = state_slug(base, code)
+            company = '<label>Business or company name<input name="company" autocomplete="organization"></label>' if p["company"] else '<input type="hidden" name="company" value="">'
+            form = fill(form_tpl, dict(form_heading=esc(p["form_heading"]) + " in " + st["short"], product_type=esc(p["product_type"]),
+                                       company_field=company, message_label=esc(p["msg"]), message_placeholder=esc(p["ph"])))
+            cards = "".join(f'<div class="card"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in p["covers"])
+            ul = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+            if base == "public-liability-insurance":
+                h1 = f"Public liability insurance in {st['name']}"
+                title = f"Public Liability Insurance {st['short']} | Quotes Reviewed | Beat My Premium"
+                meta = (f"Public liability insurance for {st['short']} businesses and sole traders. Send your current policy and an authorised "
+                        f"representative will try to beat your premium. Cover across {st['name']}. No obligation.")
+                lead = (f"For businesses, trades and sole traders in {st['name']}. Tell us what you do and send your current policy, "
+                        "and an authorised representative will approach insurers and try to beat your premium. No obligation.")
+                faqs = [
+                    (f"Is public liability insurance compulsory in {st['short']}?", "For most businesses there is no general law that makes it compulsory. In practice it is often required by a contract, lease, licence, council permit or venue booking, so many businesses cannot trade without it."),
+                    (f"Does public liability cover my workers in {st['short']}?", st["wc"] + " Public liability is for injury to other people and damage to their property, not your own staff."),
+                    (f"Is the price different in {st['short']}?", "Insurers price each business on its own details: what you do, turnover, where you work, claims history and the limit you choose. Location is one factor among several."),
+                    ("Am I covered if I work in another state?", "Many policies cover your business activities across Australia, but each policy sets its own territorial limits. Tell the insurer where you work and check the wording."),
+                ]
+                body_mid = f'''<h2>Public liability in {esc(st["short"])}: the short version</h2>
+<p>Public liability insurance is designed for claims that your business activities injured someone or damaged their property. The cover works the same way across Australia, but each insurer prices your business on its own details, including where you work.</p>
+<p>We arrange cover for businesses across {esc(st["towns"])}. An authorised representative reviews your current policy and approaches insurers for you.</p>
+<h2>What public liability can cover</h2><div class="cards">{cards}</div><p class="note">{esc(p["cover_note"])}</p>
+<h2>What it does not cover: your own workers</h2>
+<p>Public liability is for people outside your business. Injury to your employees is a workers compensation matter. {esc(st["wc"])} If you employ staff, you need both.</p>
+<h2>When {esc(st["short"])} businesses are asked for public liability</h2>
+<ul><li>Head contractors and builders before you start on site.</li><li>Landlords and shopping centres under your lease.</li><li>Councils for market stalls, events, footpath trading and work in public places.</li><li>Venues, schools and community groups before you run an activity.</li><li>Government and corporate clients in their supplier contracts.</li></ul>
+<p>Each one sets its own minimum limit, so check the paperwork before you choose one. Common limits are $5 million, $10 million and $20 million.</p>
+<h2>Working across state borders</h2>
+<p>If you also work outside {esc(st["name"])}, tell the insurer. Many policies cover activities anywhere in Australia, but each policy sets its own territorial limits and some exclude work overseas.</p>'''
+            else:
+                h1 = f"Landlord insurance in {st['name']}"
+                title = f"Landlord Insurance {st['short']} | Rental Property Cover Reviewed | Beat My Premium"
+                meta = (f"Landlord insurance for rental properties in {st['name']}: building, contents, loss of rent and tenant damage. "
+                        "Send your current policy and an authorised representative will try to beat your premium. No obligation.")
+                lead = (f"For houses, units and townhouses you rent out in {st['name']}. Send your current renewal and an authorised "
+                        "representative will approach insurers and try to beat your premium. No obligation.")
+                faqs = [
+                    (f"Is landlord insurance compulsory in {st['short']}?", f"No law requires it, but a lender may require building cover on a mortgaged property, and units in a strata scheme are insured by the {st['strata']}."),
+                    (f"Does a landlord policy cover the building in a {st['short']} unit?", f"Usually not. In {st['short']} the {st['strata']} insures the building. A landlord policy for a unit is generally for your contents, loss of rent and tenant risks."),
+                    ("What do insurers ask about the tenancy?", f"Usually whether the lease is in writing, whether the bond was lodged with {st['bond']}, whether a property manager looks after it, and the weekly rent."),
+                    (f"Is landlord insurance more expensive in some parts of {st['short']}?", "Insurers rate each address for risks such as storm, flood and bushfire, so premiums can differ between suburbs and towns."),
+                ]
+                body_mid = f'''<h2>Landlord insurance in {esc(st["short"])}: the short version</h2>
+<p>Landlord insurance is designed for a home you rent to tenants. Depending on the policy, it can cover the building, your contents in the property, loss of rent, damage by tenants and your legal liability. We arrange cover for rental properties across {esc(st["towns"])}.</p>
+<h2>What a landlord policy can cover</h2><div class="cards">{cards}</div><p class="note">{esc(p["cover_note"])}</p>
+<h2>Renting out in {esc(st["short"])}: rules that affect your cover</h2>
+<ul><li>Residential tenancies in {esc(st["short"])} are governed by the {esc(st["act"])}.</li><li>Bonds are lodged with {esc(st["bond"])}.</li><li>Disputes between landlords and tenants go to {esc(st["tribunal"])}.</li></ul>
+<p>Many landlord policies require a written lease and a bond lodged as the law requires, and some require regular inspections. If those are missing, a claim for rent default or tenant damage may be refused. Check your policy wording.</p>
+<h2>Units and townhouses in a strata scheme</h2>
+<p>In {esc(st["short"])} the building in a strata scheme is insured by the {esc(st["strata"])}. Your landlord policy then covers the parts the strata policy does not, such as your contents, loss of rent and tenant risks. Check both policies so nothing falls between them.</p>
+<h2>Weather and location</h2>
+<p>{esc(st["weather"])}</p>'''
+            guides_for = [g for g in guides if base in g["products"]]
+            glinks = ("<h2>Guides</h2><ul class=\"related\">" + "".join(f'<li><a href="/guides/{g["slug"]}/">{esc(g["nav"])}</a></li>' for g in guides_for) + "</ul>") if guides_for else ""
+            faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
+            body = f'''<section class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/{base}/">{esc(p["nav"])}</a> / <span aria-current="page">{esc(st["short"])}</span></nav>
+<span class="eyebrow">{esc(p["nav"])} · {esc(st["short"])}</span>
+<h1>{esc(h1)}</h1>
+<p class="lead">{esc(lead)}</p>
+<div class="hero-actions"><a href="#enquire" class="btn btn-amber">Try to beat my premium</a><a href="#how" class="btn btn-ghost">How it works</a></div>
+<ul class="ticks">{"".join(f"<li>{esc(t)}</li>" for t in p["ticks"])}</ul>
+</div></section>
+<div class="wrap grid">
+<div class="content">
+{body_mid}
+<h2 id="how">How it works</h2>
+<ol class="steps"><li><b>Send us your current cover.</b> Use the form on this page and attach your schedule or renewal notice if you have it.</li><li><b>An authorised representative reviews it.</b> They contact you by the method you choose and approach insurers.</li><li><b>You decide.</b> If they can offer an alternative, you get the details and the policy documents to read. If they cannot beat your current premium, they will tell you. No obligation either way.</li></ol>
+<h2>What to have ready</h2>{ul(p["need"])}
+<h2>Common questions</h2><div class="faq">{faq_html}</div>
+{state_links(base, skip=code)}
+<h2>Related</h2><ul class="related"><li><a href="/{base}/">{esc(p["nav"])}: all of Australia</a></li>{"".join(f'<li><a href="/{s}/">{esc(by_slug[s]["nav"])}</a></li>' for s in p["related"])}</ul>
+{glinks}
+{gaw}
+</div>
+{form}
+</div>'''
+            url = f"{SITE}/{slug}/"
+            jsonld = [
+                {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": p["nav"], "item": f"{SITE}/{base}/"},
+                    {"@type": "ListItem", "position": 3, "name": st["short"], "item": url}]},
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+                {"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": p["product_type"], "description": meta, "url": url,
+                 "provider": {"@type": "InsuranceAgency", "name": "Beat My Premium", "url": SITE + "/", "telephone": PHONE_TEL},
+                 "areaServed": {"@type": "State", "name": st["name"]}},
+            ]
+            write(slug, title, meta, body, jsonld, "Enquire")
 
     # hub
     tiles = "".join(f'<a href="/{p["slug"]}/"><h2>{esc(p["nav"])}</h2><p>{esc(p["meta"].split(". ")[0])}.</p></a>' for p in products)
@@ -308,7 +415,7 @@ def main():
           "Get a quote", cta_href="/#quote", robots='<meta name="robots" content="noindex, follow">',
           scripts=f'\n<script src="/assets/bmp-search.js?v={version}" defer></script>')
 
-    urls = [""] + ["insurance"] + [p["slug"] for p in products] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["faq", "contact", "complaints", "terms"]
+    urls = [""] + ["insurance"] + [p["slug"] for p in products] + [state_slug(b, c) for b, cs in state_pages.items() for c in cs] + ["guides"] + ["guides/" + g["slug"] for g in guides] + ["faq", "contact", "complaints", "terms"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{u + '/' if u else ''}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
